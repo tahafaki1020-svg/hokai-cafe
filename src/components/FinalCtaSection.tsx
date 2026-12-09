@@ -17,7 +17,7 @@ export function FinalCtaSection({ onExploreWorld }: FinalCtaSectionProps) {
       <div className="absolute inset-0">
         <EditorialImage
           src={HOKAI_IMAGES.roastingAtelier}
-          alt="Freshly roasted specialty beans cooling inside the HOKAI Kyoto atelier"
+          alt="Freshly roasted Indian specialty beans cooling inside the HOKAI Mumbai atelier"
           className="h-full w-full opacity-35"
         />
         <div
@@ -47,8 +47,9 @@ export function FinalCtaSection({ onExploreWorld }: FinalCtaSectionProps) {
         <div className="mx-auto my-8 h-px w-20 bg-[#92734C]" />
 
         <p className="mx-auto max-w-xl text-[15.5px] leading-[1.85] font-light tracking-[0.01em] text-[#F3EDE3]/80">
-          Step inside our tasting rooms in Tokyo, Paris, and Milan, or receive our
-          seasonal Harvest Monograph celebrating the world’s rarest mountain lots.
+          Step inside our flagship cafés in Mumbai, Bengaluru, and New Delhi, or
+          receive our seasonal Harvest Monograph celebrating the world’s rarest
+          mountain lots.
         </p>
 
         <div className="mt-11">

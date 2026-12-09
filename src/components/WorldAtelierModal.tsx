@@ -14,7 +14,7 @@ export function WorldAtelierModal({ open, onClose }: WorldAtelierModalProps) {
   const [activeTab, setActiveTab] = useState<ModalTab>('salons');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [preferredCity, setPreferredCity] = useState('Tokyo — Minami-Aoyama');
+  const [preferredCity, setPreferredCity] = useState('Mumbai — Bandra West');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -95,13 +95,13 @@ export function WorldAtelierModal({ open, onClose }: WorldAtelierModalProps) {
 
             <div className="px-6 py-8 sm:px-8 sm:py-10">
               <p className="text-[11px] font-medium tracking-[0.24em] text-[#92734C] uppercase">
-                The World of HOKAI
+                HOKAI India · Private Salon
               </p>
               <h2
                 id="world-modal-title"
                 className="mt-2 font-serif text-3xl font-light text-[#F3EDE3] sm:text-4xl"
               >
-                Private Salons & Harvest Monograph
+                Indian Flagship Cafés & Tasting Salon
               </h2>
 
               {/* Clean Segmented Tabs */}
@@ -121,7 +121,7 @@ export function WorldAtelierModal({ open, onClose }: WorldAtelierModalProps) {
                       : 'text-[#D6C1A1]/55 hover:text-[#D6C1A1]'
                   }`}
                 >
-                  Flagship Salons
+                  Our Cafés
                 </button>
                 <button
                   type="button"
@@ -134,7 +134,7 @@ export function WorldAtelierModal({ open, onClose }: WorldAtelierModalProps) {
                       : 'text-[#D6C1A1]/55 hover:text-[#D6C1A1]'
                   }`}
                 >
-                  Private Invitation
+                  Private Tasting
                 </button>
               </div>
 
@@ -198,8 +198,8 @@ export function WorldAtelierModal({ open, onClose }: WorldAtelierModalProps) {
                   ) : (
                     <form onSubmit={handleSubmit} noValidate className="space-y-5">
                       <p className="text-sm leading-relaxed font-light text-[#F3EDE3]/72">
-                        Receive our printed seasonal Harvest Monograph and request
-                        seating at our four-seat private tasting counters.
+                        Reserve a quiet tasting seat at our Indian cafés or receive
+                        our printed seasonal Harvest Monograph.
                       </p>
 
                       <div>
@@ -241,7 +241,7 @@ export function WorldAtelierModal({ open, onClose }: WorldAtelierModalProps) {
                           htmlFor="hokai-salon"
                           className="block text-[11px] tracking-[0.2em] text-[#D6C1A1] uppercase"
                         >
-                          Preferred Salon
+                          Preferred Café
                         </label>
                         <select
                           id="hokai-salon"
@@ -249,14 +249,16 @@ export function WorldAtelierModal({ open, onClose }: WorldAtelierModalProps) {
                           onChange={(e) => setPreferredCity(e.target.value)}
                           className="mt-2 w-full border border-[#D6C1A1]/25 bg-[#211713] px-4 py-3 text-sm text-[#F3EDE3] focus:border-[#92734C] focus:outline-none"
                         >
-                          <option value="Tokyo — Minami-Aoyama">
-                            Tokyo — Minami-Aoyama
+                          <option value="Mumbai — Bandra West">
+                            Mumbai — Bandra West
                           </option>
-                          <option value="Paris — Le Marais">
-                            Paris — Le Marais
+                          <option value="Bengaluru — Indiranagar">
+                            Bengaluru — Indiranagar
                           </option>
-                          <option value="Milan — Brera">Milan — Brera</option>
-                          <option value="Digital Monograph Only">
+                          <option value="New Delhi — Mehrauli">
+                            New Delhi — Mehrauli
+                          </option>
+                          <option value="Seasonal Monograph Dispatch Only">
                             Seasonal Monograph Dispatch Only
                           </option>
                         </select>

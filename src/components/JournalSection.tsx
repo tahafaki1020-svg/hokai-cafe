@@ -1,24 +1,23 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
-import { JOURNAL_ARTICLES, type JournalArticle } from '../data/hokaiData';
+import { JOURNAL_ARTICLES } from '../data/hokaiData';
 import { EditorialImage } from './EditorialImage';
 
 interface JournalSectionProps {
-  onSelectArticle: (article: JournalArticle) => void;
+  onNavigate: (path: string) => void;
 }
 
 const CATEGORIES = [
   'All',
-  'Coffee Culture',
-  'Brewing Guides',
+  'Brewing Guide',
   'Coffee Origins',
-  'Lifestyle',
+  'Coffee Culture',
 ] as const;
 
 type CategoryFilter = (typeof CATEGORIES)[number];
 
-export function JournalSection({ onSelectArticle }: JournalSectionProps) {
+export function JournalSection({ onNavigate }: JournalSectionProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
 
   const filteredArticles =
@@ -28,6 +27,17 @@ export function JournalSection({ onSelectArticle }: JournalSectionProps) {
 
   const leadArticle = filteredArticles[0];
   const secondaryArticles = filteredArticles.slice(1);
+
+  const handleArticleLinkClick = (
+    e: MouseEvent<HTMLAnchorElement>,
+    urlPath: string,
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(urlPath);
+  };
 
   return (
     <section
@@ -78,7 +88,7 @@ export function JournalSection({ onSelectArticle }: JournalSectionProps) {
           </div>
         </div>
 
-        {/* 3-Tier Salience Editorial Front-Page Layout */}
+        {/* 3-Tier Salience Editorial Front-Page Layout with Real Page Links */}
         {leadArticle && (
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Lead Feature Story (7 cols) */}
@@ -92,10 +102,10 @@ export function JournalSection({ onSelectArticle }: JournalSectionProps) {
                 secondaryArticles.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'
               }`}
             >
-              <button
-                type="button"
-                onClick={() => onSelectArticle(leadArticle)}
-                className="block w-full cursor-pointer text-left"
+              <a
+                href={leadArticle.urlPath}
+                onClick={(e) => handleArticleLinkClick(e, leadArticle.urlPath)}
+                className="block w-full text-left"
               >
                 <div className="overflow-hidden border border-[#211713]/10 bg-[#F3EDE3]">
                   <EditorialImage
@@ -129,10 +139,10 @@ export function JournalSection({ onSelectArticle }: JournalSectionProps) {
                 </p>
 
                 <div className="mt-6 inline-flex items-center gap-2.5 text-[12px] font-medium tracking-[0.2em] text-[#211713] uppercase transition-colors group-hover:text-[#92734C]">
-                  <span>Read Essay</span>
+                  <span>Read Full Article</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                 </div>
-              </button>
+              </a>
             </motion.article>
 
             {/* Secondary Curated Stories Stack (5 cols) */}
@@ -151,10 +161,10 @@ export function JournalSection({ onSelectArticle }: JournalSectionProps) {
                     }}
                     className={`group ${idx === 0 ? 'pb-8 lg:pt-0' : 'py-8'}`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => onSelectArticle(article)}
-                      className="grid w-full cursor-pointer grid-cols-1 gap-5 text-left sm:grid-cols-12 sm:items-center"
+                    <a
+                      href={article.urlPath}
+                      onClick={(e) => handleArticleLinkClick(e, article.urlPath)}
+                      className="grid w-full grid-cols-1 gap-5 text-left sm:grid-cols-12 sm:items-center"
                     >
                       <div className="overflow-hidden border border-[#211713]/10 sm:col-span-5">
                         <EditorialImage
@@ -182,8 +192,13 @@ export function JournalSection({ onSelectArticle }: JournalSectionProps) {
                         <p className="mt-2 line-clamp-2 text-[13.5px] leading-[1.7] text-[#211713]/72">
                           {article.deck}
                         </p>
+
+                        <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.18em] text-[#211713]/80 uppercase transition-colors group-hover:text-[#92734C]">
+                          <span>Read Article</span>
+                          <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                        </span>
                       </div>
-                    </button>
+                    </a>
                   </motion.article>
                 ))}
               </div>

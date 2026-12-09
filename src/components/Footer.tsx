@@ -1,28 +1,40 @@
+import { type MouseEvent } from 'react';
 import { Instagram, ArrowUpRight } from 'lucide-react';
+import { JOURNAL_ARTICLES } from '../data/hokaiData';
 
 interface FooterProps {
   onOpenWorld: () => void;
+  onNavigate: (path: string) => void;
 }
 
 const FOOTER_LINKS = [
-  { label: 'Brand Story', href: '#story' },
-  { label: 'Our Coffee', href: '#collection' },
-  { label: 'The Art of Coffee', href: '#craft' },
-  { label: 'Coffee Origins', href: '#origins' },
-  { label: 'HOKAI Journal', href: '#journal' },
+  { label: 'Brand Story', href: '/#story' },
+  { label: 'Our Coffee', href: '/#collection' },
+  { label: 'The Art of Coffee', href: '/#craft' },
+  { label: 'Coffee Origins', href: '/#origins' },
+  { label: 'HOKAI Journal', href: '/#journal' },
 ];
 
-export function Footer({ onOpenWorld }: FooterProps) {
+export function Footer({ onOpenWorld, onNavigate }: FooterProps) {
   const currentYear = new Date().getFullYear();
+
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(href);
+  };
 
   return (
     <footer className="border-t border-[#D6C1A1]/15 bg-[#151515] text-[#F3EDE3]">
       <div className="mx-auto max-w-[1360px] px-6 py-20 md:px-12 md:py-24">
         <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:gap-10">
           {/* Brand Signature Column */}
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <a
-              href="#top"
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
               className="inline-block font-serif text-3xl font-medium tracking-[0.28em] text-[#F3EDE3] transition-colors hover:text-[#D6C1A1]"
             >
               HOKAI
@@ -38,7 +50,7 @@ export function Footer({ onOpenWorld }: FooterProps) {
           </div>
 
           {/* Navigation Column */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h3 className="font-sans text-[11px] font-medium tracking-[0.24em] text-[#92734C] uppercase">
               Navigation
             </h3>
@@ -47,6 +59,7 @@ export function Footer({ onOpenWorld }: FooterProps) {
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    onClick={(e) => handleLinkClick(e, link.href)}
                     className="text-sm font-light text-[#F3EDE3]/75 transition-colors duration-200 hover:text-[#D6C1A1]"
                   >
                     {link.label}
@@ -56,10 +69,30 @@ export function Footer({ onOpenWorld }: FooterProps) {
             </ul>
           </div>
 
-          {/* Contact & Salons Column */}
-          <div className="md:col-span-4">
+          {/* Featured Journal Articles Column (Internal SEO Links) */}
+          <div className="md:col-span-3">
             <h3 className="font-sans text-[11px] font-medium tracking-[0.24em] text-[#92734C] uppercase">
-              Concierge & Salons
+              Journal Essays
+            </h3>
+            <ul className="mt-5 space-y-3.5">
+              {JOURNAL_ARTICLES.map((article) => (
+                <li key={article.id}>
+                  <a
+                    href={article.urlPath}
+                    onClick={(e) => handleLinkClick(e, article.urlPath)}
+                    className="text-sm leading-relaxed font-light text-[#F3EDE3]/75 transition-colors duration-200 hover:text-[#D6C1A1]"
+                  >
+                    {article.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact & Salons Column */}
+          <div className="md:col-span-3">
+            <h3 className="font-sans text-[11px] font-medium tracking-[0.24em] text-[#92734C] uppercase">
+              Concierge &amp; Salons
             </h3>
             <div className="mt-5 space-y-3.5 text-sm font-light text-[#F3EDE3]/75">
               <p>
@@ -101,7 +134,7 @@ export function Footer({ onOpenWorld }: FooterProps) {
         {/* Quiet Copyright Bar */}
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-[#D6C1A1]/12 pt-8 text-xs font-light tracking-[0.12em] text-[#F3EDE3]/45 sm:flex-row sm:items-center">
           <p>© {currentYear} HOKAI Coffee House. All rights reserved.</p>
-          <p>Kyoto Roasting House · Crafted with Restraint</p>
+          <p>HOKAI Coffee House · Crafted with Restraint</p>
         </div>
       </div>
     </footer>

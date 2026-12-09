@@ -6,12 +6,12 @@ const PHILOSOPHY_PILLARS = [
   {
     index: '01',
     label: 'Provenance',
-    detail: 'Single-estate micro-lots above 1,750 meters',
+    detail: 'Shade-grown Indian highland estates up to 1,900 meters',
   },
   {
     index: '02',
     label: 'Restraint',
-    detail: 'Small-batch cast-iron roasting in Kyoto',
+    detail: 'Small-batch cast-iron roasting in Mumbai',
   },
   {
     index: '03',
@@ -47,7 +47,7 @@ export function BrandStorySection() {
               />
             </div>
             <p className="mt-4 font-serif text-sm italic text-[#211713]/65">
-              Plate I — Morning shadow study on honed Roman travertine, Minami-Aoyama Salon.
+              Plate I — Morning shadow study on honed travertine, Bandra West Flagship Salon.
             </p>
           </motion.div>
 
@@ -95,7 +95,7 @@ export function BrandStorySection() {
                   “A cup of coffee should not accelerate the hour; it should expand it.”
                 </blockquote>
                 <figcaption className="mt-4 text-[12px] tracking-[0.2em] text-[#92734C] uppercase">
-                  HOKAI House Manifesto · Established in Kyoto
+                  HOKAI House Manifesto · Crafted in India
                 </figcaption>
               </figure>
             </div>

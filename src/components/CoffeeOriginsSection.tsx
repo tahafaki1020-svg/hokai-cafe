@@ -23,7 +23,7 @@ export function CoffeeOriginsSection() {
         <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <p className="text-[12px] font-medium tracking-[0.24em] text-[#92734C] uppercase">
-              Equatorial Provenance
+              Indian Highland Provenance
             </p>
             <h2
               id="origins-heading"
@@ -34,129 +34,183 @@ export function CoffeeOriginsSection() {
           </div>
 
           <p className="max-w-md text-[15px] leading-[1.8] text-[#211713]/75">
-            Along the high volcanic belt between the Tropics of Cancer and Capricorn,
-            elevation and mountain mist compose flavors impossible to imitate.
+            Beneath India’s ancient Western and Eastern Ghats forest canopies,
+            monsoon mist, spice vines, and high-altitude estates compose shade-grown
+            Arabica harvests unlike anywhere else on earth.
           </p>
         </div>
 
-        {/* Interactive Equatorial Atlas + Origin Dossier */}
+        {/* Interactive Indian Highland Atlas + Origin Dossier */}
         <div className="grid grid-cols-1 gap-10 border-y border-[#211713]/15 py-12 lg:grid-cols-12 lg:gap-12">
-          {/* Custom Architectural SVG Coffee Belt Map (7 cols) */}
+          {/* Custom Architectural SVG Map of India's Coffee Belt (7 cols) */}
           <div className="flex flex-col justify-between lg:col-span-7">
             <div className="relative overflow-hidden border border-[#211713]/12 bg-[#151515] p-6 sm:p-8">
               <div className="mb-4 flex items-center justify-between text-[11px] tracking-[0.22em] text-[#D6C1A1]/70 uppercase">
-                <span>HOKAI Terroir Atlas</span>
-                <span className="tabular-nums">23.5° N — 23.5° S</span>
+                <span>HOKAI Indian Terroir Atlas</span>
+                <span className="tabular-nums">Western &amp; Eastern Ghats</span>
               </div>
 
               <svg
-                viewBox="0 0 1000 460"
+                viewBox="0 0 1000 500"
                 className="h-auto w-full select-none"
                 role="img"
-                aria-label="Interactive map of HOKAI coffee-growing origins across Panama, Colombia, Ethiopia, and Kyoto"
+                aria-label="Interactive map of HOKAI Indian coffee-growing origins across Chikmagalur, Coorg, Araku Valley, and the Nilgiris converging on Mumbai"
               >
                 {/* Latitude Reference Hairlines */}
                 <line
-                  x1="20"
-                  y1="150"
-                  x2="980"
-                  y2="150"
+                  x1="24"
+                  y1="184"
+                  x2="976"
+                  y2="184"
                   stroke="#D6C1A1"
-                  strokeOpacity="0.16"
+                  strokeOpacity="0.14"
                   strokeDasharray="4 6"
                 />
                 <line
-                  x1="20"
-                  y1="242"
-                  x2="980"
-                  y2="242"
+                  x1="24"
+                  y1="306"
+                  x2="976"
+                  y2="306"
                   stroke="#92734C"
-                  strokeOpacity="0.45"
-                  strokeWidth="1"
+                  strokeOpacity="0.35"
+                  strokeDasharray="4 6"
                 />
                 <line
-                  x1="20"
-                  y1="334"
-                  x2="980"
-                  y2="334"
+                  x1="24"
+                  y1="426"
+                  x2="976"
+                  y2="426"
                   stroke="#D6C1A1"
-                  strokeOpacity="0.16"
+                  strokeOpacity="0.14"
                   strokeDasharray="4 6"
                 />
 
-                {/* Coffee Belt Subtle Warm Tint Band */}
+                {/* Highland Coffee Belt Subtle Warm Tint Band */}
                 <rect
-                  x="20"
-                  y="150"
-                  width="960"
-                  height="184"
+                  x="24"
+                  y="184"
+                  width="952"
+                  height="242"
                   fill="#92734C"
-                  fillOpacity="0.06"
+                  fillOpacity="0.05"
                 />
 
-                {/* Minimalist Architectural Continents Silhouettes */}
-                <g
+                {/* Minimalist Architectural Peninsular & Central India Silhouette */}
+                <path
+                  d="M276,42 L386,38 L528,36 L724,42 L746,92 L714,132 L686,174 L634,228 L576,274 L542,324 L526,382 L494,442 L468,472 L442,442 L416,386 L390,322 L364,254 L344,194 L334,148 L294,142 L262,116 L284,84 L258,64 Z"
                   fill="#211713"
                   stroke="#D6C1A1"
-                  strokeOpacity="0.22"
-                  strokeWidth="1"
-                >
-                  {/* North & Central America */}
-                  <path d="M90,70 L245,58 L280,105 L235,148 L215,176 L245,212 L268,236 L244,234 L212,202 L175,180 L132,144 L95,112 Z" />
-                  {/* South America */}
-                  <path d="M270,236 L332,248 L368,292 L348,358 L302,428 L278,424 L274,352 L256,294 Z" />
-                  {/* Europe */}
-                  <path d="M462,62 L582,56 L608,96 L568,128 L522,126 L488,136 L458,118 Z" />
-                  {/* Africa */}
-                  <path d="M460,152 L556,144 L614,186 L632,240 L592,310 L554,376 L516,374 L496,306 L464,250 L446,196 Z" />
-                  {/* Asia */}
-                  <path d="M604,64 L828,62 L878,108 L852,164 L816,196 L760,224 L708,214 L672,188 L624,174 L596,130 Z" />
-                  {/* Japan Archipelago */}
-                  <path d="M832,140 L852,146 L844,172 L826,166 Z" />
-                  {/* Oceania */}
-                  <path d="M778,306 L868,304 L886,356 L842,384 L782,366 Z" />
-                </g>
+                  strokeOpacity="0.28"
+                  strokeWidth="1.25"
+                />
 
-                {/* Delicate Journey Arcs converging on Kyoto Roastery */}
-                <g fill="none" stroke="#92734C" strokeOpacity="0.4" strokeWidth="1">
-                  <path d="M256,228 Q540,78 838,156" strokeDasharray="3 5" />
-                  <path d="M286,252 Q560,115 838,156" strokeDasharray="3 5" />
-                  <path d="M598,238 Q718,162 838,156" strokeDasharray="3 5" />
-                </g>
+                {/* Subtle Western & Eastern Ghats Topographic Ridges */}
+                <path
+                  d="M366,216 Q392,310 452,422"
+                  fill="none"
+                  stroke="#92734C"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.5"
+                  strokeDasharray="2 5"
+                />
+                <path
+                  d="M642,198 Q580,264 516,368"
+                  fill="none"
+                  stroke="#92734C"
+                  strokeOpacity="0.28"
+                  strokeWidth="1.5"
+                  strokeDasharray="2 5"
+                />
 
-                {/* Latitude Labels */}
+                {/* Sea & Latitude Editorial Labels */}
                 <text
-                  x="32"
-                  y="144"
+                  x="36"
+                  y="176"
                   fill="#D6C1A1"
-                  fillOpacity="0.45"
+                  fillOpacity="0.4"
                   fontSize="10"
                   letterSpacing="2"
                 >
-                  TROPIC OF CANCER
+                  20° N · DECCAN PLATEAU
                 </text>
                 <text
-                  x="32"
-                  y="236"
+                  x="36"
+                  y="298"
                   fill="#92734C"
-                  fillOpacity="0.8"
+                  fillOpacity="0.7"
                   fontSize="10"
                   letterSpacing="2"
                 >
-                  EQUATOR 0°
+                  14° N · WESTERN GHATS BELT
                 </text>
                 <text
-                  x="32"
-                  y="348"
+                  x="36"
+                  y="418"
                   fill="#D6C1A1"
-                  fillOpacity="0.45"
+                  fillOpacity="0.4"
                   fontSize="10"
                   letterSpacing="2"
                 >
-                  TROPIC OF CAPRICORN
+                  10° N · SOUTHERN HIGHLANDS
+                </text>
+                <text
+                  x="196"
+                  y="356"
+                  fill="#D6C1A1"
+                  fillOpacity="0.26"
+                  fontSize="11"
+                  letterSpacing="4"
+                  textAnchor="middle"
+                >
+                  ARABIAN SEA
+                </text>
+                <text
+                  x="756"
+                  y="344"
+                  fill="#D6C1A1"
+                  fillOpacity="0.26"
+                  fontSize="11"
+                  letterSpacing="4"
+                  textAnchor="middle"
+                >
+                  BAY OF BENGAL
                 </text>
 
-                {/* Interactive Origin Coordinates */}
+                {/* Delicate Harvest Journey Arcs converging on Mumbai Roastery (348, 194) */}
+                <g fill="none" stroke="#92734C" strokeOpacity="0.48" strokeWidth="1.1">
+                  <path d="M414,314 Q366,260 348,194" strokeDasharray="3 5" />
+                  <path d="M418,356 Q356,286 348,194" strokeDasharray="3 5" />
+                  <path d="M604,224 Q478,164 348,194" strokeDasharray="3 5" />
+                  <path d="M456,396 Q372,312 348,194" strokeDasharray="3 5" />
+                </g>
+
+                {/* Mumbai Flagship Roastery Anchor */}
+                <g>
+                  <rect
+                    x="343.5"
+                    y="189.5"
+                    width="9"
+                    height="9"
+                    transform="rotate(45 348 194)"
+                    fill="#D6C1A1"
+                    stroke="#151515"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x="332"
+                    y="198"
+                    textAnchor="end"
+                    fill="#D6C1A1"
+                    fillOpacity="0.82"
+                    fontSize="10"
+                    fontFamily="Manrope, sans-serif"
+                    letterSpacing="1.8"
+                  >
+                    MUMBAI ATELIER
+                  </text>
+                </g>
+
+                {/* Interactive Indian Origin Coordinates */}
                 {COFFEE_ORIGINS.map((origin) => {
                   const isSelected = origin.id === selectedOrigin.id;
                   return (
@@ -166,7 +220,7 @@ export function CoffeeOriginsSection() {
                       className="cursor-pointer"
                       role="button"
                       tabIndex={0}
-                      aria-label={`Select ${origin.region}, ${origin.country}`}
+                      aria-label={`Select ${origin.region}, ${origin.state}`}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
@@ -180,9 +234,9 @@ export function CoffeeOriginsSection() {
                           cy={origin.mapY}
                           r="18"
                           fill="#92734C"
-                          fillOpacity="0.22"
+                          fillOpacity="0.24"
                           stroke="#D6C1A1"
-                          strokeOpacity="0.7"
+                          strokeOpacity="0.78"
                           strokeWidth="1"
                         />
                       )}
@@ -195,16 +249,16 @@ export function CoffeeOriginsSection() {
                         strokeWidth="1.5"
                       />
                       <text
-                        x={origin.mapX}
-                        y={origin.mapY - 14}
-                        textAnchor="middle"
+                        x={origin.mapX + origin.labelDx}
+                        y={origin.mapY + origin.labelDy}
+                        textAnchor={origin.labelAnchor}
                         fill={isSelected ? '#F3EDE3' : '#D6C1A1'}
-                        fillOpacity={isSelected ? '1' : '0.75'}
+                        fillOpacity={isSelected ? '1' : '0.78'}
                         fontSize="11"
                         fontFamily="Manrope, sans-serif"
                         letterSpacing="1.8"
                       >
-                        {origin.country.toUpperCase()}
+                        {origin.shortLabel.toUpperCase()}
                       </text>
                     </g>
                   );
@@ -229,7 +283,7 @@ export function CoffeeOriginsSection() {
                       <span className="mr-2 text-[#92734C] tabular-nums">
                         {origin.code}
                       </span>
-                      {origin.country}
+                      {origin.shortLabel}
                     </button>
                   );
                 })}
@@ -257,7 +311,7 @@ export function CoffeeOriginsSection() {
                   {selectedOrigin.region}
                 </h3>
                 <p className="font-serif text-lg italic text-[#211713]/65">
-                  {selectedOrigin.country}
+                  {selectedOrigin.state}
                 </p>
 
                 <p className="mt-6 text-[15px] leading-[1.82] text-[#211713]/82">
@@ -308,14 +362,14 @@ export function CoffeeOriginsSection() {
           <div className="group border border-[#211713]/10">
             <EditorialImage
               src={HOKAI_IMAGES.highlandTerroir}
-              alt="High-altitude volcanic mountain coffee estates in golden morning mist with ripe red coffee cherries in foreground"
+              alt="Shade-grown Indian highland Arabica coffee estates across the Western Ghats in golden morning mist with ripe crimson coffee cherries"
               aspectClassName="aspect-[16/8] sm:aspect-[21/9]"
-              fallbackTitle="Highland Terroir"
+              fallbackTitle="Indian Highland Terroir"
               hoverZoom
             />
           </div>
           <p className="mt-3.5 font-serif text-sm italic text-[#211713]/65">
-            Plate II — First light above cloud-forest Arabica estates along the equatorial ridge.
+            Plate II — First light above shade-grown Arabica terraces along Karnataka’s Western Ghats ridge.
           </p>
 
           {/* 4-Stage Farm-to-Cup Journey Ledger */}

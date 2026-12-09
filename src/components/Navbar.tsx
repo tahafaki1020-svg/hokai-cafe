@@ -1,20 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 
 interface NavbarProps {
   onOpenWorld: () => void;
+  onNavigate: (path: string) => void;
+  solidBackground?: boolean;
 }
 
 const NAV_LINKS = [
-  { label: 'Story', href: '#story' },
-  { label: 'Collection', href: '#collection' },
-  { label: 'Craft', href: '#craft' },
-  { label: 'Origins', href: '#origins' },
-  { label: 'Journal', href: '#journal' },
+  { label: 'Story', href: '/#story' },
+  { label: 'Collection', href: '/#collection' },
+  { label: 'Craft', href: '/#craft' },
+  { label: 'Origins', href: '/#origins' },
+  { label: 'Journal', href: '/#journal' },
 ];
 
-export function Navbar({ onOpenWorld }: NavbarProps) {
+export function Navbar({
+  onOpenWorld,
+  onNavigate,
+  solidBackground = false,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -40,19 +46,29 @@ export function Navbar({ onOpenWorld }: NavbarProps) {
     };
   }, [mobileOpen]);
 
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(href);
+  };
+
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-          scrolled
-            ? 'border-b border-[#D6C1A1]/15 bg-[#151515]/92 backdrop-blur-md'
+          scrolled || solidBackground
+            ? 'border-b border-[#D6C1A1]/15 bg-[#151515]/95 backdrop-blur-md'
             : 'border-b border-transparent bg-gradient-to-b from-[#151515]/75 to-transparent'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-8 px-6 md:h-20 md:px-12">
           {/* Zone 1: Single-element Brand Wordmark */}
           <a
-            href="#top"
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
             className="shrink-0 whitespace-nowrap font-serif text-2xl font-medium tracking-[0.26em] text-[#F3EDE3] transition-colors duration-200 hover:text-[#D6C1A1]"
           >
             HOKAI
@@ -67,6 +83,7 @@ export function Navbar({ onOpenWorld }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="group relative shrink-0 whitespace-nowrap py-1 text-[13px] font-normal tracking-[0.14em] text-[#F3EDE3]/80 uppercase transition-colors duration-200 hover:text-[#F3EDE3]"
               >
                 {link.label}
@@ -110,8 +127,8 @@ export function Navbar({ onOpenWorld }: NavbarProps) {
           >
             <div className="flex items-center justify-between border-b border-[#D6C1A1]/15 pb-4">
               <a
-                href="#top"
-                onClick={() => setMobileOpen(false)}
+                href="/"
+                onClick={(e) => handleNavClick(e, '/')}
                 className="font-serif text-2xl font-medium tracking-[0.26em] text-[#F3EDE3]"
               >
                 HOKAI
@@ -137,7 +154,7 @@ export function Navbar({ onOpenWorld }: NavbarProps) {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.04 * idx, duration: 0.3 }}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className="flex items-baseline justify-between border-b border-[#D6C1A1]/10 pb-4 font-serif text-3xl font-light tracking-wide text-[#F3EDE3] transition-colors hover:text-[#D6C1A1]"
                 >
                   <span>{link.label}</span>
